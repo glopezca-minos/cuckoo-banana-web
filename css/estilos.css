@@ -1,4 +1,6 @@
-/* == Look and Feel == */
+
+/* Estilos compartidos de Cuckoo Banana */
+
 :root {
   --blanco-calido: #EAE4D2;
   --arena: #F3D5B8;
@@ -14,19 +16,17 @@
 }
 
 body {
-  font-family: 'Hanken Grotesk', sans-serif;
-    background-color: var(--crema-claro);
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: var(--crema-claro);
   color: var(--tinta);
 }
 
 h1, h2, h3 {
-  font-family: 'Gloock', Georgia, serif;
+  font-family: "Gloock", Georgia, serif;
   font-weight: 400;
 }
 
-/* =====================================
-   Header 
-   ===================================== */
+/* HEADER */
 
 .cb-header {
   background-color: var(--blanco-calido);
@@ -35,18 +35,17 @@ h1, h2, h3 {
 }
 
 .cb-header-container {
-  max-width: 1800px;
+  width: 100%;
+  max-width: 1320px;
   height: 118px;
   margin: 0 auto;
-  padding: 0 70px;
-
+  padding: 0 40px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 35px;
+  gap: 24px;
 }
-
-/* Logo */
 
 .cb-header-logo {
   display: flex;
@@ -59,7 +58,7 @@ h1, h2, h3 {
 
 .cb-header-logo img {
   display: block;
-  width: 360px;
+  width: 255px;
   max-width: 100%;
   height: auto;
   margin-bottom: 8px;
@@ -75,19 +74,18 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
-/* Navegacion */
-
 .cb-navigation {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 56px;
+  gap: clamp(14px, 1.7vw, 27px);
+  min-width: 0;
   flex: 1;
 }
 
 .cb-navigation a {
   font-family: "Hanken Grotesk", sans-serif;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--texto);
   text-decoration: none;
@@ -107,16 +105,13 @@ h1, h2, h3 {
   text-decoration-thickness: 1.5px;
 }
 
-/* Carrito */
-
 .cb-cart {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
-
   font-family: "Hanken Grotesk", sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--texto);
   text-decoration: none;
@@ -132,24 +127,17 @@ h1, h2, h3 {
   color: var(--arcilla);
 }
 
-/* Header simple checkout*/
 .cb-header-simple {
   justify-content: flex-start;
 }
 
-/* =====================================
-   Header Responsive
-   ===================================== */
-
-/* header tablet */
-
 @media (max-width: 1200px) {
   .cb-header-container {
     height: auto;
-    padding: 24px 30px;
+    padding: 20px 40px;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 24px;
+    gap: 18px 24px;
   }
 
   .cb-navigation {
@@ -158,11 +146,9 @@ h1, h2, h3 {
   }
 
   .cb-header-logo img {
-    width: 300px;
+    width: 230px;
   }
 }
-
-/* header celular */
 
 @media (max-width: 700px) {
   .cb-header-container {
@@ -193,9 +179,8 @@ h1, h2, h3 {
     height: 22px;
   }
 }
-/* =====================================
-   Menú hamburguesa (celular)
-   ===================================== */
+
+/* MENÃš PARA CELULARES */
 
 .cb-menu-btn {
   display: none;
@@ -207,7 +192,9 @@ h1, h2, h3 {
     gap: 16px;
   }
 
-  .cb-header-logo img { width: 170px; }
+  .cb-header-logo img {
+    width: 170px;
+  }
 
   .cb-logo-subtitle {
     font-size: 9px;
@@ -235,9 +222,17 @@ h1, h2, h3 {
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
 
-  .cb-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .cb-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .cb-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .cb-menu-btn[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .cb-menu-btn[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .cb-menu-btn[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
 
   .cb-navigation {
     display: none;
@@ -250,7 +245,9 @@ h1, h2, h3 {
     border-top: 1px solid var(--borde);
   }
 
-  .cb-navigation.abierto { display: flex; }
+  .cb-navigation.abierto {
+    display: flex;
+  }
 
   .cb-navigation a {
     width: 100%;
@@ -259,47 +256,49 @@ h1, h2, h3 {
     border-bottom: 1px solid var(--borde);
   }
 
-  .cb-menu-btn { order: 0; }
-  .cb-header-logo { order: 1; }
-  .cb-cart { order: 2; margin-left: auto; }
+  .cb-menu-btn {
+    order: 0;
+  }
+
+  .cb-header-logo {
+    order: 1;
+  }
+
+  .cb-cart {
+    order: 2;
+    margin-left: auto;
+  }
 }
-
-/* =====================================
-   Footer
-   ===================================== */
-
-/* Espacio temporal Inicio */
 
 .cb-main {
   min-height: 45vh;
 }
 
-/* Footer */
+/* FOOTER */
 
 .cb-footer {
   background-color: var(--blanco-calido);
-  padding: 70px 5% 30px;
+  padding: 70px 40px 30px;
   color: var(--tinta);
 }
 
 .cb-footer-container {
-  max-width: 1720px;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-
- display: grid;
-  grid-template-columns: auto auto auto auto;   
-  justify-content: space-between;              
-  gap: 55px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 350px)
+    minmax(0, 1.1fr)
+    minmax(0, 0.65fr)
+    minmax(0, 1fr);
+  gap: 32px;
   align-items: start;
 }
 
-/* Logo con ave integrada */
-
 .cb-footer-brand {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 0;
+  align-items: flex-start;
   min-width: 0;
 }
 
@@ -307,9 +306,9 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex-shrink: 1;
-  width: 430px;
+  width: 350px;
   max-width: 100%;
+  min-width: 0;
 }
 
 .cb-footer-logo img {
@@ -320,16 +319,19 @@ h1, h2, h3 {
 }
 
 .cb-footer-subtitle {
+  max-width: 100%;
   font-family: "Hanken Grotesk", sans-serif;
   font-size: 10px;
   font-weight: 300;
-  letter-spacing: 0.85em;
+  letter-spacing: 0.65em;
   color: var(--gris-subtitulo);
   white-space: nowrap;
   margin-top: 8px;
 }
 
-/* Columnas */
+.cb-footer-column {
+  min-width: 0;
+}
 
 .cb-footer-column h3 {
   font-family: "Hanken Grotesk", sans-serif;
@@ -358,19 +360,16 @@ h1, h2, h3 {
   color: var(--arcilla);
 }
 
-/* Parte inferior */
-
 .cb-footer-bottom {
-  max-width: 1720px;
+  width: 100%;
+  max-width: 1240px;
   margin: 60px auto 0;
   padding-top: 25px;
   border-top: 1px solid var(--borde);
-
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
-
   font-family: "Hanken Grotesk", sans-serif;
   font-size: 13px;
   color: var(--texto-suave);
@@ -389,32 +388,29 @@ h1, h2, h3 {
   margin: 0;
 }
 
-/* Íconos del footer */
 .cb-footer-column a .bi {
   font-size: 18px;
 }
-/* =====================================
-   Footer responsive
-   ===================================== */
 
-/* footer Tablet */
+/* FOOTER EN TABLETS */
 
 @media (max-width: 1250px) {
   .cb-footer-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 45px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px 36px;
   }
 
   .cb-footer-logo {
-    width: 350px;
+    width: 340px;
+    max-width: 100%;
   }
 }
 
-/* footer Celular */
+/* FOOTER EN CELULARES */
 
 @media (max-width: 700px) {
   .cb-footer {
-    padding: 45px 25px 25px;
+    padding: 45px 20px 25px;
   }
 
   .cb-footer-container {
@@ -424,11 +420,11 @@ h1, h2, h3 {
 
   .cb-footer-brand {
     justify-content: flex-start;
-    padding-left: 0;
   }
 
   .cb-footer-logo {
-    width: 290px;
+    width: 300px;
+    max-width: 100%;
   }
 
   .cb-footer-subtitle {
@@ -453,23 +449,18 @@ h1, h2, h3 {
   }
 }
 
-/* =====================================
-   Tarjetas de producto (compartidas)
-   (Inicio, Tienda y Ficha)
-   ===================================== */
+/* TARJETAS DE PRODUCTOS */
 
-/* Cuadrícula de tarjetas */
 .cb-grid-productos {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  align-items: start;
 }
-
-/* Tarjeta horizontal: foto e información */
 
 .cb-tarjeta {
   display: grid;
-  grid-template-columns: 45% 1fr;
+  grid-template-columns: 43% minmax(0, 1fr);
   gap: 18px;
   padding: 14px;
   background-color: #fff;
@@ -478,13 +469,19 @@ h1, h2, h3 {
 
 .cb-tarjeta-foto {
   display: block;
-  aspect-ratio: 3 / 4;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   border-radius: 8px;
   overflow: hidden;
   text-decoration: none;
 }
 
 .cb-tarjeta-foto img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -495,7 +492,6 @@ h1, h2, h3 {
   transform: scale(1.05);
 }
 
-/* Placeholder mientras no hay foto */
 .cb-foto-placeholder {
   display: flex;
   align-items: center;
@@ -515,12 +511,11 @@ h1, h2, h3 {
   );
 }
 
-/* Información */
-
 .cb-tarjeta-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .cb-tarjeta-nombre {
@@ -539,8 +534,6 @@ h1, h2, h3 {
   margin-bottom: 12px;
 }
 
-/* Etiquetas de estado */
-
 .cb-estado {
   padding: 3px 8px;
   border-radius: 4px;
@@ -549,20 +542,39 @@ h1, h2, h3 {
   margin-bottom: 16px;
 }
 
-.cb-estado-disponible   { background: var(--arcilla); color: #fff; }
-.cb-estado-lista-espera { background: var(--arena); color: var(--arcilla); }
-.cb-estado-reservada    { border: 1px dashed var(--naranja); color: var(--arcilla); }
-.cb-estado-vendida      { background: var(--borde); color: var(--texto-suave); }
+.cb-tarjeta-info .cb-estado {
+  margin-bottom: 0;
+}
 
-/* Botones */
+.cb-estado-disponible {
+  background: var(--arcilla);
+  color: #fff;
+}
+
+.cb-estado-lista-espera {
+  background: var(--arena);
+  color: var(--arcilla);
+}
+
+.cb-estado-reservada {
+  border: 1px dashed var(--naranja);
+  color: var(--arcilla);
+}
+
+.cb-estado-vendida {
+  background: var(--borde);
+  color: var(--texto-suave);
+}
 
 .cb-tarjeta-botones {
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  margin-top: auto;
+  margin-top: 12px;
 }
+
+/* BOTONES */
 
 .cb-btn {
   display: inline-flex;
@@ -582,7 +594,9 @@ h1, h2, h3 {
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.cb-btn:active { transform: scale(0.97); }
+.cb-btn:active {
+  transform: scale(0.97);
+}
 
 .cb-btn-borde {
   border-color: var(--naranja);
@@ -590,14 +604,18 @@ h1, h2, h3 {
   color: var(--arcilla);
 }
 
-.cb-btn-borde:hover { background-color: var(--arena); }
+.cb-btn-borde:hover {
+  background-color: var(--arena);
+}
 
 .cb-btn-principal {
   background-color: var(--naranja);
   color: #fff;
 }
 
-.cb-btn-principal:hover { background-color: var(--terracota); }
+.cb-btn-principal:hover {
+  background-color: var(--terracota);
+}
 
 .cb-btn:disabled {
   background-color: var(--borde);
@@ -606,7 +624,7 @@ h1, h2, h3 {
   transform: none;
 }
 
-/* Tarjetas en celular */
+/* TARJETAS EN CELULARES */
 
 @media (max-width: 700px) {
   .cb-grid-productos {
@@ -615,40 +633,38 @@ h1, h2, h3 {
   }
 
   .cb-tarjeta {
-    grid-template-columns: 42% 1fr;
+    grid-template-columns: 42% minmax(0, 1fr);
     gap: 14px;
     padding: 10px;
   }
 
-  .cb-tarjeta-nombre { font-size: 22px; }
+  .cb-tarjeta-nombre {
+    font-size: 22px;
+  }
 
   .cb-tarjeta-desc,
   .cb-btn-detalles {
     display: none;
   }
 }
-/* Boton flotante de WhatsApp */
+
+/* BOTÃ“N FLOTANTE DE WHATSAPP */
 
 .cb-whatsapp {
   position: fixed;
   bottom: 25px;
   right: 25px;
-
   width: 65px;
   height: 65px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background-color: var(--arcilla);
   color: #ffffff;
   border-radius: 50%;
   text-decoration: none;
   z-index: 1000;
-
-  transition: background-color 0.2s ease,
-              transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .cb-whatsapp svg {
@@ -681,13 +697,13 @@ h1, h2, h3 {
   }
 }
 
-/* Ícono del carrito */
+/* CARRITO Y HEADER MÃ“VIL */
+
 .cb-cart .bi {
   font-size: 26px;
   line-height: 1;
 }
 
-/* Header celular: ☰ | logo centrado | carrito */
 @media (max-width: 700px) {
   .cb-header-container {
     display: grid;
@@ -696,20 +712,34 @@ h1, h2, h3 {
     gap: 8px;
   }
 
-  .cb-menu-btn { justify-self: start; }
-  .cb-header-logo { justify-self: center; }
-  .cb-cart { justify-self: end; margin-left: 0; }
-  .cb-cart .bi { font-size: 22px; }
-  .cb-navigation { grid-column: 1 / -1; }
-  .cb-header-simple { grid-template-columns: 1fr; }
+  .cb-menu-btn {
+    justify-self: start;
+  }
+
+  .cb-header-logo {
+    justify-self: center;
+  }
+
+  .cb-cart {
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .cb-cart .bi {
+    font-size: 22px;
+  }
+
+  .cb-navigation {
+    grid-column: 1 / -1;
+  }
+
+  .cb-header-simple {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* =====================================
-   Carrito del header: circulito con el número
-   ===================================== */
-
 .cb-cart {
-  gap: 16px;
+  gap: 10px;
 }
 
 .cb-cart-icono {
@@ -738,9 +768,10 @@ h1, h2, h3 {
   text-align: center;
 }
 
-.cb-cart-badge[hidden] { display: none; }
+.cb-cart-badge[hidden] {
+  display: none;
+}
 
-/* Al agregar: el carrito se sacude y circulito salta */
 .cb-cart.cb-agregado .cb-cart-icono {
   animation: cb-sacudir 600ms ease;
 }
@@ -758,14 +789,13 @@ h1, h2, h3 {
 }
 
 @keyframes cb-saltar {
-  0%   { transform: scale(1); }
-  30%  { transform: scale(1.6); }
-  55%  { transform: scale(0.85); }
-  75%  { transform: scale(1.15); }
+  0% { transform: scale(1); }
+  30% { transform: scale(1.6); }
+  55% { transform: scale(0.85); }
+  75% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
 
-/* menos movimiento, no se anima */
 @media (prefers-reduced-motion: reduce) {
   .cb-cart.cb-agregado .cb-cart-icono,
   .cb-cart.cb-agregado .cb-cart-badge {
@@ -774,9 +804,10 @@ h1, h2, h3 {
 }
 
 @media (max-width: 700px) {
-  .cb-cart-icono .bi { font-size: 24px; }
+  .cb-cart-icono .bi {
+    font-size: 24px;
+  }
 
-  /* celular solo se ve el ícono */
   .cb-cart-text {
     position: absolute;
     width: 1px;
@@ -784,5 +815,157 @@ h1, h2, h3 {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+/* MIGAS DE NAVEGACIÃ“N MÃ“VILES */
+
+@media (max-width: 700px) {
+  .cb-migas,
+  .cb-ficha-breadcrumb,
+  .cb-pers-breadcrumb,
+  .cb-talleres-migas,
+  .cb-sobre-migas {
+    display: none !important;
+  }
+}
+
+/* INTERACCIÃ“N DE TARJETAS */
+
+.cb-tarjeta {
+  position: relative;
+  cursor: pointer;
+}
+
+.cb-tarjeta-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cb-tarjeta-enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.cb-tarjeta-botones {
+  position: relative;
+  z-index: 2;
+}
+
+.cb-tarjeta:hover .cb-tarjeta-nombre {
+  color: var(--arcilla);
+}
+
+.cb-tarjeta-enlace:focus-visible {
+  outline: none;
+}
+
+.cb-tarjeta-enlace:focus-visible::after {
+  outline: 2px solid var(--naranja);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.cb-tarjeta-foto {
+  position: relative;
+}
+
+/* CARRETE DE FOTOGRAFÃAS */
+
+.cb-carrete-foto {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.4s ease;
+}
+
+.cb-carrete-foto.activa {
+  opacity: 1;
+}
+
+.cb-carrete-puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cb-tarjeta:hover .cb-carrete-puntos {
+  opacity: 1;
+}
+
+.cb-carrete-puntos span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cb-carrete-puntos span.activa {
+  background-color: #fff;
+  transform: scale(1.25);
+}
+
+/* TIENDA: TARJETAS UNIFORMES */
+
+.cb-tienda .cb-grid-productos {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.cb-tienda .cb-tarjeta {
+  height: 100%;
+  min-height: 328px;
+  grid-template-columns: 43% minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.cb-tienda .cb-tarjeta-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cb-tienda .cb-tarjeta-nombre,
+.cb-tienda .cb-tarjeta-precio,
+.cb-tienda .cb-tarjeta-desc,
+.cb-tienda .cb-estado {
+  margin: 0;
+}
+
+.cb-tienda .cb-tarjeta-botones {
+  margin-top: 0;
+  gap: 8px;
+}
+
+/* TIENDA EN CELULARES */
+
+@media (max-width: 700px) {
+  .cb-tienda .cb-grid-productos {
+    grid-auto-rows: auto;
+  }
+
+  .cb-tienda .cb-tarjeta {
+    min-height: 0;
+  }
+
+  .cb-tienda .cb-tarjeta-info {
+    justify-content: flex-start;
+  }
+
+  .cb-tienda .cb-tarjeta-botones {
+    margin-top: auto;
   }
 }
