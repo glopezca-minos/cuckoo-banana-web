@@ -1235,3 +1235,14 @@
     max-width: 46%;
   }
 }
+
+/* Celular: "Disponibles ahora" */
+@media (max-width: 700px) {
+  .cb-home-options {
+    padding-bottom: 32px;
+  }
+
+  .cb-home-products .cb-home-section-title {
+    margin-bottom: 22px;
+  }
+}
