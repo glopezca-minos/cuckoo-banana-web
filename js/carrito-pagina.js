@@ -75,4 +75,12 @@ listaCarrito.addEventListener('click', evento => {
 });
 
 mostrarCarrito();
-cargarCatalogo().then(mostrarCarrito);
+
+/* ===== Limpieza automática ===== Cuando llega la hoja, quita del carrito las piezas que ya no existen*/
+cargarCatalogo().then(hojaCargada => {
+  if (hojaCargada) {   // si la hoja no cargó, no borramos nada
+    const existentes = obtenerCarrito().filter(id => catalogo.some(pieza => String(pieza.id) === String(id)));
+    guardarCarrito(existentes);   // también actualiza el circulito
+  }
+  mostrarCarrito();
+});

@@ -303,3 +303,83 @@
     margin-top: auto;
   }
 }
+
+/* =====================================
+   GRID SIMÉTRICO
+   Fila 1: disponibilidad | contador + ordenar
+   Fila 2: filtros        | productos
+   ===================================== */
+
+.cb-tienda-layout {
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-areas:
+    "segmentos barra"
+    "filtros   productos";
+  column-gap: 40px;
+  row-gap: 32px;
+}
+
+.cb-tienda-layout > .cb-segmentos     { grid-area: segmentos; }
+.cb-tienda-layout > .cb-barra-productos { grid-area: barra; }
+.cb-tienda-layout > .cb-tienda-filtros  { grid-area: filtros; }
+.cb-tienda-layout > .cb-tienda-productos { grid-area: productos; }
+
+/* El selector ocupa justo el ancho de la columna de filtros */
+.cb-tienda-layout > .cb-segmentos {
+  display: flex;
+  margin-bottom: 0;
+}
+
+.cb-tienda-layout .cb-segmento {
+  flex: auto;
+  padding: 8px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Contador y ordenar a la altura del selector */
+.cb-tienda-layout > .cb-barra-productos {
+  align-self: center;
+  margin-bottom: 0;
+}
+
+/* Tablet: el selector arriba a lo ancho, y el contador sobre los productos */
+@media (max-width: 1100px) {
+  .cb-tienda-layout {
+    grid-template-columns: 245px minmax(0, 1fr);
+    grid-template-areas:
+      "segmentos segmentos"
+      "filtros   barra"
+      "filtros   productos";
+    row-gap: 20px;
+  }
+
+  .cb-tienda-layout > .cb-segmentos {
+    justify-self: start;
+  }
+
+  .cb-tienda-layout > .cb-tienda-filtros {
+    align-self: start;
+  }
+}
+
+/* Celular: todo en una columna (los filtros se abren aparte) */
+@media (max-width: 700px) {
+  .cb-tienda-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "segmentos"
+      "barra"
+      "productos";
+    row-gap: 20px;
+  }
+
+  .cb-tienda-layout > .cb-segmentos {
+    justify-self: stretch;
+  }
+
+  .cb-tienda-layout .cb-segmento {
+    flex: 1;
+    padding: 8px 4px;
+  }
+}

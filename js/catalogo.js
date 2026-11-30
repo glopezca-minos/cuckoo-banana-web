@@ -189,7 +189,7 @@ function calcularEstado(fila) {
   return 'lista-espera';
 }
 
-// "Pinturas en madera" → "pinturas-en-madera" (acepta el nombre bonito o el corto)
+// "Pinturas en madera" → "pinturas-en-madera"
 function convertirCategoria(valor) {
   const texto = String(valor).trim().toLowerCase();
   const clave = Object.keys(nombresCategoria).find(
@@ -205,7 +205,7 @@ function convertirImagen(valor) {
   if (encontrado) {
     return `https://lh3.googleusercontent.com/d/${encontrado[1]}=w1200`;
   }
-  return texto;   // "img/vitral-lapa.jpg" u otra dirección: se usa tal cual
+  return texto;
 }
 
 function limpiarPieza(fila) {
@@ -249,8 +249,10 @@ function cargarCatalogo() {
         datos.map(limpiarPieza).filter(pieza => pieza.id)
       );
       localStorage.setItem('catalogoHoja', JSON.stringify(catalogo));
+      return true;
     })
     .catch(() => {
       console.warn('No se pudo leer la hoja; se usa el catálogo guardado.');
+      return false;
     });
 }

@@ -765,7 +765,7 @@
     margin-bottom: 0;
   }
 
-  /* El enlace cubre toda la tarjeta; se oculta el texto y queda la flecha */
+  /* El enlace cubre toda la tarjeta, se oculta el texto y queda la flecha */
   .cb-home-option-card .cb-home-text-link {
     position: absolute;
     inset: 0;
@@ -1080,7 +1080,7 @@
 }
 
 /* =====================================================
-   FOTOS REALES en Talleres y Sobre nosotras (con parallax)
+   FOTOS REALES en Talleres y Sobre nosotras
    ===================================================== */
 .cb-home-feature-image {
   position: relative;
@@ -1193,5 +1193,45 @@
 
   .cb-cinta-pista {
     animation-duration: 35s;
+  }
+}
+
+/* =====================================================
+   ALINEADO CON EL ENCABEZADO 
+   ===================================================== */
+
+@media (min-width: 701px) {
+  .cb-home {
+    --cb-borde-contenido: max(40px, calc((100% - 1320px) / 2 + 40px));
+  }
+
+  .cb-home-container {
+    width: 100%;
+    max-width: 1320px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  /* El texto empieza donde empieza el logo */
+  .cb-hero-texto {
+    left: var(--cb-borde-contenido);
+    max-width: min(560px, 48%);
+  }
+
+  /* La foto termina donde termina "Carrito" */
+  .cb-hero-foto {
+    right: var(--cb-borde-contenido);
+  }
+}
+
+/* Tablet: la foto se hace un poco más angosta para no tapar el texto */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .cb-hero-foto {
+    width: 42%;
+    aspect-ratio: auto;
+  }
+
+  .cb-hero-texto {
+    max-width: 46%;
   }
 }
