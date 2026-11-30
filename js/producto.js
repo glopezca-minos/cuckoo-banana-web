@@ -195,10 +195,20 @@
 
   /* - Productos similares - */
 
-  // 4 piezas que se puedan comprar o pedir, sin repetir la actual
-  const sugeridos = catalogo
+  // Piezas que se pueden comprar o pedir, sin repetir la actual
+  const opciones = catalogo
     .filter((pieza) => pieza.id !== idActual)
-    .filter((pieza) => pieza.estado === "disponible" || pieza.estado === "lista-espera")
+    .filter((pieza) => pieza.estado === "disponible" || pieza.estado === "lista-espera");
+
+  // Revuelve la lista para que no salgan siempre las mismas
+  const revolver = (lista) => lista.sort(() => Math.random() - 0.5);
+
+  // Primero las de la misma categoría: si no llegan a 4, se rellena con otras//
+  const categoriaActual = catalogo.find((pieza) => pieza.id === idActual)?.categoria;
+  const mismaCategoria = revolver(opciones.filter((pieza) => pieza.categoria === categoriaActual));
+  const otras = revolver(opciones.filter((pieza) => pieza.categoria !== categoriaActual));
+
+  const sugeridos = [...mismaCategoria, ...otras]
     .slice(0, 4)
     .map((pieza) => pieza.id);
 

@@ -633,3 +633,44 @@
     transition: none;
   }
 }
+
+/* ==========================================
+   TÍTULO DE LA GALERÍA
+   ========================================== */
+
+.cb-talleres-galeria {
+  margin-top: 72px;
+}
+
+.cb-talleres-galeria-encabezado {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+}
+
+.cb-talleres-galeria-encabezado h2 {
+  margin: 0 0 11px;
+  font-family: "Gloock", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 43px);
+  line-height: 1.15;
+}
+
+.cb-talleres-galeria-encabezado p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .cb-talleres-galeria {
+    margin-top: 48px;
+  }
+
+  .cb-talleres-galeria-encabezado h2 {
+    font-size: 29px;
+  }
+
+  .cb-talleres-galeria-encabezado p {
+    font-size: 14px;
+  }
+}
