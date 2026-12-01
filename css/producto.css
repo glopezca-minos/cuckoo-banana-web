@@ -686,3 +686,15 @@
     font-size: 32px;
   }
 }
+
+/* ==========================================
+   ALINEADO CON EL ENCABEZADO
+   ========================================== */
+@media (min-width: 701px) {
+  .cb-ficha-container {
+    width: 100%;
+    max-width: 1320px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}

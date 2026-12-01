@@ -409,3 +409,20 @@
   }
 }
 
+
+/* ==========================================
+   ALINEADO CON EL ENCABEZADO
+   ========================================== */
+@media (min-width: 701px) {
+  .cb-ayuda,
+  .cb-soporte-legal {
+    max-width: 1320px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  /* El texto legal no se estira a todo lo ancho: líneas cómodas de leer */
+  .cb-soporte-legal > * {
+    max-width: 820px;
+  }
+}
