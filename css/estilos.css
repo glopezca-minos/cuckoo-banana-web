@@ -993,3 +993,15 @@ h1, h2, h3 {
     letter-spacing: 0.85em;
   }
 }
+
+/* =====================================================
+   TARJETAS
+   ===================================================== */
+
+.cb-tarjeta-botones {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.cb-tienda .cb-tarjeta-botones {
+  padding-top: 0;
+}
