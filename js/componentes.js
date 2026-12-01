@@ -157,6 +157,20 @@ document.querySelectorAll('.cb-navigation a').forEach(enlace => {
   }
 });
 
+/* ===== Menú fijo: se achica al bajar ===== */
+const encabezado = document.querySelector('.cb-header');
+
+function revisarMenuFijo() {
+  if (window.scrollY > 60) {
+    encabezado.classList.add('cb-header-compacto');
+  } else if (window.scrollY < 20) {
+    encabezado.classList.remove('cb-header-compacto');
+  }
+}
+
+window.addEventListener('scroll', revisarMenuFijo, { passive: true });
+revisarMenuFijo();
+
 /* ===== 5. Menú hamburguesa en celular ===== */
 const botonMenu = document.querySelector('.cb-menu-btn');
 const menu = document.getElementById('menu-principal');

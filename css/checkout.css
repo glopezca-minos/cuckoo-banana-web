@@ -191,7 +191,7 @@
 
 .cb-resumen-pedido {
   position: sticky;
-  top: 24px;
+  top: calc(var(--cb-alto-menu) + 24px);
   display: flex;
   flex-direction: column;
   gap: 16px;

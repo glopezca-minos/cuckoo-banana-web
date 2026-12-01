@@ -68,7 +68,8 @@ if (typeof gsap !== 'undefined') {
     gsap.timeline({
       scrollTrigger: {
         trigger: seccion,
-        start: 'top top',
+        // Se fija justo debajo del menú fijo (no detrás de él)
+        start: () => 'top ' + parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cb-alto-menu')) + 'px',
         end: () => '+=' + recorrido(),
         pin: true,
         scrub: 1,

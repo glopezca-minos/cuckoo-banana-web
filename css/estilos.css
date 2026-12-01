@@ -1005,3 +1005,104 @@ h1, h2, h3 {
 .cb-tienda .cb-tarjeta-botones {
   padding-top: 0;
 }
+
+/* =====================================================
+   MENÚ FIJO
+   ===================================================== */
+
+:root {
+  --cb-alto-menu: 73px;
+}
+
+/* Los enlaces a una sección no quedan tapados por el menú */
+html {
+  scroll-padding-top: calc(var(--cb-alto-menu) + 16px);
+}
+
+.cb-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow 0.3s ease;
+}
+
+.cb-header-container {
+  transition: height 0.3s ease, padding 0.3s ease;
+}
+
+.cb-header-logo img {
+  transition: width 0.3s ease, margin 0.3s ease;
+}
+
+.cb-logo-subtitle {
+  max-height: 20px;
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-height 0.3s ease;
+}
+
+/* Menú achicado */
+.cb-header.cb-header-compacto {
+  box-shadow: 0 6px 20px rgba(60, 40, 20, 0.08);
+}
+
+.cb-header.cb-header-compacto .cb-logo-subtitle {
+  opacity: 0;
+  max-height: 0;
+}
+
+.cb-header.cb-header-compacto .cb-header-logo img {
+  margin-bottom: 0;
+}
+
+/* Computadora grande: todo en una fila de 72px */
+@media (min-width: 1201px) {
+  .cb-header.cb-header-compacto .cb-header-container {
+    height: 72px;
+  }
+
+  .cb-header.cb-header-compacto .cb-header-logo img {
+    width: 175px;
+  }
+}
+
+/* Tablet y laptop chica: el menú va en dos filas, solo se reduce el espacio */
+@media (min-width: 701px) and (max-width: 1200px) {
+  :root {
+    --cb-alto-menu: 94px;
+  }
+
+  .cb-header.cb-header-compacto .cb-header-container {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    row-gap: 10px;
+  }
+
+  .cb-header.cb-header-compacto .cb-header-logo img {
+    width: 170px;
+  }
+}
+
+/* Celular */
+@media (max-width: 700px) {
+  :root {
+    --cb-alto-menu: 61px;
+  }
+
+  .cb-header.cb-header-compacto .cb-header-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .cb-header.cb-header-compacto .cb-header-logo img {
+    width: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-header,
+  .cb-header-container,
+  .cb-header-logo img,
+  .cb-logo-subtitle {
+    transition: none;
+  }
+}
